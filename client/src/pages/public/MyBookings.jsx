@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './MyBookings.css'
 
+const API_URL = 'https://salonbook-q3zw.onrender.com/api'
+
 function MyBookings() {
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
@@ -12,18 +14,18 @@ function MyBookings() {
       try {
         const token = localStorage.getItem('token')
 
-if (!token) {
-  throw new Error('Please login to view your bookings')
-}
+        if (!token) {
+          throw new Error('Please login to view your bookings')
+        }
 
-const response = await fetch(
-  'http://localhost:5000/api/bookings/my',
-  {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  }
-)
+        const response = await fetch(
+          `${API_URL}/bookings/my`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        )
 
         if (!response.ok) {
           throw new Error('Failed to fetch bookings')
@@ -32,9 +34,10 @@ const response = await fetch(
         const data = await response.json()
 
         setBookings(data)
+
       } catch (error) {
         console.error(error)
-        setError('Failed to load bookings')
+        setError(error.message || 'Failed to load bookings')
       } finally {
         setLoading(false)
       }
@@ -45,51 +48,52 @@ const response = await fetch(
 
 
   const handleCancelBooking = async (bookingId) => {
-  const confirmed = window.confirm(
-    'Are you sure you want to cancel this booking?'
-  )
+    const confirmed = window.confirm(
+      'Are you sure you want to cancel this booking?'
+    )
 
-  if (!confirmed) {
-    return
-  }
-
-  try {
-    const token = localStorage.getItem('token')
-
-    if (!token) {
-      throw new Error('Please login to cancel your booking')
+    if (!confirmed) {
+      return
     }
 
-    const response = await fetch(
-      `http://localhost:5000/api/bookings/${bookingId}`,
-      {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
+    try {
+      const token = localStorage.getItem('token')
+
+      if (!token) {
+        throw new Error('Please login to cancel your booking')
       }
-    )
 
-    const data = await response.json()
-
-    if (!response.ok) {
-      throw new Error(
-        data.message || 'Failed to cancel booking'
+      const response = await fetch(
+        `${API_URL}/bookings/${bookingId}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
       )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || 'Failed to cancel booking'
+        )
+      }
+
+      // Remove cancelled booking from the list
+      setBookings((currentBookings) =>
+        currentBookings.filter(
+          (booking) => booking._id !== bookingId
+        )
+      )
+
+    } catch (error) {
+      console.error(error)
+      alert(error.message)
     }
-
-    // Remove cancelled booking from the list
-    setBookings((currentBookings) =>
-      currentBookings.filter(
-        (booking) => booking._id !== bookingId
-      )
-    )
-
-  } catch (error) {
-    console.error(error)
-    alert(error.message)
   }
-}
+
 
   if (loading) {
     return (
@@ -101,6 +105,7 @@ const response = await fetch(
     )
   }
 
+
   if (error) {
     return (
       <main className="my-bookings-page">
@@ -111,12 +116,15 @@ const response = await fetch(
     )
   }
 
+
   return (
     <main className="my-bookings-page">
 
       <div className="my-bookings-header">
 
-        <h1>My Bookings</h1>
+        <h1>
+          My Bookings
+        </h1>
 
         <p>
           View and manage your salon appointments
@@ -124,11 +132,14 @@ const response = await fetch(
 
       </div>
 
+
       {bookings.length === 0 ? (
 
         <div className="no-bookings">
 
-          <h2>No Bookings Yet</h2>
+          <h2>
+            No Bookings Yet
+          </h2>
 
           <p>
             You haven't made any salon bookings yet.
@@ -195,28 +206,43 @@ const response = await fetch(
                 <div className="booking-details">
 
                   <div>
-                    <span>Date</span>
+                    <span>
+                      Date
+                    </span>
+
                     <strong>
                       📅 {booking.date}
                     </strong>
                   </div>
 
+
                   <div>
-                    <span>Time</span>
+                    <span>
+                      Time
+                    </span>
+
                     <strong>
                       🕐 {booking.time}
                     </strong>
                   </div>
 
+
                   <div>
-                    <span>Duration</span>
+                    <span>
+                      Duration
+                    </span>
+
                     <strong>
                       ⏱️ {booking.service.duration} min
                     </strong>
                   </div>
 
+
                   <div>
-                    <span>Price</span>
+                    <span>
+                      Price
+                    </span>
+
                     <strong>
                       ₹{booking.service.price}
                     </strong>
@@ -229,25 +255,28 @@ const response = await fetch(
 
               <div className="booking-card-footer">
 
-  <Link
-    to={`/booking-confirmation/${booking._id}`}
-    className="view-booking-button"
-  >
-    View Booking
-  </Link>
+                <Link
+                  to={`/booking-confirmation/${booking._id}`}
+                  className="view-booking-button"
+                >
+                  View Booking
+                </Link>
 
-  {booking.status === 'Pending' && (
-    <button
-      className="cancel-booking-button"
-      onClick={() =>
-        handleCancelBooking(booking._id)
-      }
-    >
-      Cancel Booking
-    </button>
-  )}
 
-</div>
+                {booking.status === 'Pending' && (
+
+                  <button
+                    className="cancel-booking-button"
+                    onClick={() =>
+                      handleCancelBooking(booking._id)
+                    }
+                  >
+                    Cancel Booking
+                  </button>
+
+                )}
+
+              </div>
 
             </article>
 

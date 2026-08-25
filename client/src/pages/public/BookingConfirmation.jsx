@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import './BookingConfirmation.css'
 
+const API_URL = 'https://salonbook-q3zw.onrender.com/api'
+
 function BookingConfirmation() {
   const { id } = useParams()
 
@@ -15,13 +17,13 @@ function BookingConfirmation() {
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-  `http://localhost:5000/api/bookings/${id}`,
-  {
-    headers: {
-      'Authorization': `Bearer ${token}`
-    }
-  }
-)
+          `${API_URL}/bookings/${id}`,
+          {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          }
+        )
 
         if (!response.ok) {
           throw new Error('Booking not found')
@@ -30,6 +32,7 @@ function BookingConfirmation() {
         const data = await response.json()
 
         setBooking(data)
+
       } catch (error) {
         console.error(error)
         setError(error.message)

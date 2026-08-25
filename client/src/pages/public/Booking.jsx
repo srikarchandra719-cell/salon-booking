@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import './Booking.css'
 
+const API_URL = 'https://salonbook-q3zw.onrender.com/api'
+
 function Booking() {
   const { salonId, serviceId } = useParams()
   const navigate = useNavigate()
@@ -21,8 +23,9 @@ function Booking() {
   useEffect(() => {
     const fetchBookingDetails = async () => {
       try {
+        // Fetch salon details
         const salonResponse = await fetch(
-          `http://localhost:5000/api/salons/${salonId}`
+          `${API_URL}/salons/${salonId}`
         )
 
         if (!salonResponse.ok) {
@@ -32,8 +35,9 @@ function Booking() {
         const salonData = await salonResponse.json()
         setSalon(salonData)
 
+        // Fetch services belonging to this salon
         const servicesResponse = await fetch(
-          `http://localhost:5000/api/services?salon=${salonId}`
+          `${API_URL}/services?salon=${salonId}`
         )
 
         if (!servicesResponse.ok) {
@@ -70,18 +74,21 @@ function Booking() {
     setSuccess('')
 
     try {
-
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login before booking an appointment')
+      }
+
       const response = await fetch(
-        'http://localhost:5000/api/bookings',
+        `${API_URL}/bookings`,
         {
           method: 'POST',
 
           headers: {
-  'Content-Type': 'application/json',
-  'Authorization': `Bearer ${token}`
-},
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
 
           body: JSON.stringify({
             customerName,
@@ -111,171 +118,185 @@ function Booking() {
   }
 
   if (loading) {
-    return <p>Loading booking details...</p>
+    return (
+      <main className="booking-page">
+        <p>Loading booking details...</p>
+      </main>
+    )
   }
 
   if (error && !salon) {
-    return <p>{error}</p>
+    return (
+      <main className="booking-page">
+        <p className="booking-error">
+          {error}
+        </p>
+      </main>
+    )
   }
 
- return (
-  <main className="booking-page">
+  return (
+    <main className="booking-page">
 
-    <h1 className="booking-title">
-      Book Your Appointment
-    </h1>
+      <h1 className="booking-title">
+        Book Your Appointment
+      </h1>
 
-    <p className="booking-subtitle">
-      Schedule your salon service
-    </p>
+      <p className="booking-subtitle">
+        Schedule your salon service
+      </p>
 
-    <div className="booking-container">
+      <div className="booking-container">
 
-      {/* Service Summary */}
+        {/* Service Summary */}
 
-      <section className="booking-summary">
+        <section className="booking-summary">
 
-        <h2>{salon.name}</h2>
+          <h2>
+            {salon.name}
+          </h2>
 
-        <p className="booking-location">
-          📍 {salon.location}
-        </p>
+          <p className="booking-location">
+            📍 {salon.location}
+          </p>
 
-        <h3 className="booking-service-name">
-          {service.name}
-        </h3>
+          <h3 className="booking-service-name">
+            {service.name}
+          </h3>
 
-        <p className="booking-service-description">
-          {service.description}
-        </p>
+          <p className="booking-service-description">
+            {service.description}
+          </p>
 
-        <div className="booking-service-info">
+          <div className="booking-service-info">
 
-          <span className="booking-duration">
-            ⏱️ {service.duration} minutes
-          </span>
+            <span className="booking-duration">
+              ⏱️ {service.duration} minutes
+            </span>
 
-          <span className="booking-price">
-            ₹{service.price}
-          </span>
-
-        </div>
-
-      </section>
-
-
-      {/* Booking Form */}
-
-      <section className="booking-form-card">
-
-        <h2>Customer Details</h2>
-
-        <form
-          className="booking-form"
-          onSubmit={handleSubmit}
-        >
-
-          <div className="booking-field">
-
-            <label>
-              Customer Name
-            </label>
-
-            <input
-              type="text"
-              value={customerName}
-              onChange={(event) =>
-                setCustomerName(event.target.value)
-              }
-              placeholder="Enter your name"
-              required
-            />
+            <span className="booking-price">
+              ₹{service.price}
+            </span>
 
           </div>
 
-
-          <div className="booking-field">
-
-            <label>
-              Phone Number
-            </label>
-
-            <input
-              type="tel"
-              value={customerPhone}
-              onChange={(event) =>
-                setCustomerPhone(event.target.value)
-              }
-              placeholder="Enter your phone number"
-              required
-            />
-
-          </div>
+        </section>
 
 
-          <div className="booking-field">
+        {/* Booking Form */}
 
-            <label>
-              Date
-            </label>
+        <section className="booking-form-card">
 
-            <input
-              type="date"
-              value={date}
-              onChange={(event) =>
-                setDate(event.target.value)
-              }
-              required
-            />
+          <h2>
+            Customer Details
+          </h2>
 
-          </div>
-
-
-          <div className="booking-field">
-
-            <label>
-              Time
-            </label>
-
-            <input
-              type="time"
-              value={time}
-              onChange={(event) =>
-                setTime(event.target.value)
-              }
-              required
-            />
-
-          </div>
-
-
-          <button
-            type="submit"
-            className="booking-button"
+          <form
+            className="booking-form"
+            onSubmit={handleSubmit}
           >
-            Confirm Booking
-          </button>
 
-        </form>
+            <div className="booking-field">
 
-        {success && (
-          <p className="booking-success">
-            ✓ {success}
-          </p>
-        )}
+              <label>
+                Customer Name
+              </label>
 
-        {error && (
-          <p className="booking-error">
-            {error}
-          </p>
-        )}
+              <input
+                type="text"
+                value={customerName}
+                onChange={(event) =>
+                  setCustomerName(event.target.value)
+                }
+                placeholder="Enter your name"
+                required
+              />
 
-      </section>
+            </div>
 
-    </div>
 
-  </main>
-)
+            <div className="booking-field">
+
+              <label>
+                Phone Number
+              </label>
+
+              <input
+                type="tel"
+                value={customerPhone}
+                onChange={(event) =>
+                  setCustomerPhone(event.target.value)
+                }
+                placeholder="Enter your phone number"
+                required
+              />
+
+            </div>
+
+
+            <div className="booking-field">
+
+              <label>
+                Date
+              </label>
+
+              <input
+                type="date"
+                value={date}
+                onChange={(event) =>
+                  setDate(event.target.value)
+                }
+                required
+              />
+
+            </div>
+
+
+            <div className="booking-field">
+
+              <label>
+                Time
+              </label>
+
+              <input
+                type="time"
+                value={time}
+                onChange={(event) =>
+                  setTime(event.target.value)
+                }
+                required
+              />
+
+            </div>
+
+
+            <button
+              type="submit"
+              className="booking-button"
+            >
+              Confirm Booking
+            </button>
+
+          </form>
+
+          {success && (
+            <p className="booking-success">
+              ✓ {success}
+            </p>
+          )}
+
+          {error && (
+            <p className="booking-error">
+              {error}
+            </p>
+          )}
+
+        </section>
+
+      </div>
+
+    </main>
+  )
 }
 
 export default Booking

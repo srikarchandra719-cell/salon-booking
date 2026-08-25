@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './OwnerSetup.css'
 
+const API_URL = 'https://salonbook-q3zw.onrender.com/api'
+
 function OwnerSetup() {
   const navigate = useNavigate()
 
@@ -20,8 +22,12 @@ function OwnerSetup() {
     try {
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login as a salon owner')
+      }
+
       const response = await fetch(
-        'http://localhost:5000/api/salons/owner',
+        `${API_URL}/salons/owner`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -39,6 +45,7 @@ function OwnerSetup() {
       fetchSalons()
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
       setLoading(false)
     }
@@ -47,7 +54,7 @@ function OwnerSetup() {
   const fetchSalons = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/salons'
+        `${API_URL}/salons`
       )
 
       const data = await response.json()
@@ -66,6 +73,7 @@ function OwnerSetup() {
       setSalons(availableSalons)
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
     } finally {
       setLoading(false)
@@ -85,8 +93,12 @@ function OwnerSetup() {
     try {
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login as a salon owner')
+      }
+
       const response = await fetch(
-        `http://localhost:5000/api/salons/${selectedSalon}/connect-owner`,
+        `${API_URL}/salons/${selectedSalon}/connect-owner`,
         {
           method: 'PATCH',
           headers: {
@@ -110,6 +122,7 @@ function OwnerSetup() {
       }, 1000)
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
     } finally {
       setConnecting(false)

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import './OwnerDashboard.css'
 
+const API_URL = 'https://salonbook-q3zw.onrender.com/api'
+
 function OwnerDashboard() {
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
@@ -10,8 +12,12 @@ function OwnerDashboard() {
     try {
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login as a salon owner')
+      }
+
       const response = await fetch(
-        'http://localhost:5000/api/bookings/owner',
+        `${API_URL}/bookings/owner`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -30,6 +36,7 @@ function OwnerDashboard() {
       setBookings(data)
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
     } finally {
       setLoading(false)
@@ -44,8 +51,12 @@ function OwnerDashboard() {
     try {
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login as a salon owner')
+      }
+
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${bookingId}/accept`,
+        `${API_URL}/bookings/${bookingId}/accept`,
         {
           method: 'PATCH',
           headers: {
@@ -65,6 +76,7 @@ function OwnerDashboard() {
       fetchOwnerBookings()
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
     }
   }
@@ -73,8 +85,12 @@ function OwnerDashboard() {
     try {
       const token = localStorage.getItem('token')
 
+      if (!token) {
+        throw new Error('Please login as a salon owner')
+      }
+
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${bookingId}/reject`,
+        `${API_URL}/bookings/${bookingId}/reject`,
         {
           method: 'PATCH',
           headers: {
@@ -94,6 +110,7 @@ function OwnerDashboard() {
       fetchOwnerBookings()
 
     } catch (error) {
+      console.error(error)
       setError(error.message)
     }
   }
@@ -123,11 +140,13 @@ function OwnerDashboard() {
     <main className="owner-dashboard">
 
       <div className="dashboard-header">
+
         <h1>Owner Dashboard</h1>
 
         <p>
           Manage your salon bookings from here.
         </p>
+
       </div>
 
       {error && (
@@ -165,10 +184,13 @@ function OwnerDashboard() {
         <h2>Customer Bookings</h2>
 
         {bookings.length === 0 ? (
+
           <p className="no-bookings">
             No bookings found for your salon.
           </p>
+
         ) : (
+
           <div className="bookings-list">
 
             {bookings.map((booking) => (
@@ -225,6 +247,7 @@ function OwnerDashboard() {
                   </span>
 
                   {booking.status === 'Pending' && (
+
                     <div className="action-buttons">
 
                       <button
@@ -246,6 +269,7 @@ function OwnerDashboard() {
                       </button>
 
                     </div>
+
                   )}
 
                 </div>
@@ -255,6 +279,7 @@ function OwnerDashboard() {
             ))}
 
           </div>
+
         )}
 
       </section>

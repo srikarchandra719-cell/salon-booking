@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import './SalonDetails.css'
+import API_URL from '../../services/api'
 
 function SalonDetails() {
   const { id } = useParams()
@@ -16,7 +17,7 @@ function SalonDetails() {
       try {
         // Fetch salon details
         const salonResponse = await fetch(
-          `http://localhost:5000/api/salons/${id}`
+          `${API_URL}/salons/${id}`
         )
 
         if (!salonResponse.ok) {
@@ -28,7 +29,7 @@ function SalonDetails() {
 
         // Fetch services belonging to this salon
         const servicesResponse = await fetch(
-          `http://localhost:5000/api/services?salon=${id}`
+          `${API_URL}/services?salon=${id}`
         )
 
         if (!servicesResponse.ok) {
@@ -94,7 +95,6 @@ function SalonDetails() {
 
       </section>
 
-
       {/* Salon services */}
 
       <section className="salon-services-section">
@@ -109,7 +109,10 @@ function SalonDetails() {
 
           {services.map((service) => (
 
-            <div className="salon-service-card" key={service._id}>
+            <div
+              className="salon-service-card"
+              key={service._id}
+            >
 
               <h3>{service.name}</h3>
 
@@ -128,11 +131,15 @@ function SalonDetails() {
                 </span>
 
                 <button
-  className="book-button"
-  onClick={() => navigate(`/booking/${salon._id}/${service._id}`)}
->
-  Book
-</button>
+                  className="book-button"
+                  onClick={() =>
+                    navigate(
+                      `/booking/${salon._id}/${service._id}`
+                    )
+                  }
+                >
+                  Book
+                </button>
 
               </div>
 

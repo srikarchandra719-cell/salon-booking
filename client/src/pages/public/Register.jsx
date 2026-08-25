@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import './Register.css'
+import API_URL from '../../services/api'
 
 function Register() {
   const navigate = useNavigate()
@@ -40,7 +41,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/users/register',
+        `${API_URL}/users/register`,
         {
           method: 'POST',
           headers: {
@@ -59,10 +60,14 @@ function Register() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.message || 'Registration failed')
+        throw new Error(
+          data.message || 'Registration failed'
+        )
       }
 
-      setSuccess('Registration successful! Redirecting to login...')
+      setSuccess(
+        'Registration successful! Redirecting to login...'
+      )
 
       setTimeout(() => {
         navigate('/login')

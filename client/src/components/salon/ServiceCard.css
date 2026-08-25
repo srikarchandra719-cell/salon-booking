@@ -1,0 +1,85 @@
+.service-card {
+  padding: 28px;
+
+  background-color: white;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+
+  text-align: center;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-icon {
+  width: 60px;
+  height: 60px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f5f0ff;
+
+  border-radius: 50%;
+
+  font-size: 28px;
+}
+
+.service-name {
+  margin: 0 0 10px;
+
+  font-size: 20px;
+
+  color: #222;
+}
+
+.service-description {
+  margin: 0 0 15px;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #666;
+}
+
+.service-price {
+  margin: 0 0 20px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #8b5cf6;
+}
+
+.service-button {
+  width: 100%;
+
+  padding: 11px;
+
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+
+  background-color: white;
+
+  color: #8b5cf6;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.service-button:hover {
+  background-color: #8b5cf6;
+
+  color: white;
+}

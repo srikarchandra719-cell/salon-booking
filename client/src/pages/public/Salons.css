@@ -1,0 +1,47 @@
+.salons-page {
+  min-height: 70vh;
+}
+
+.salons-header {
+  text-align: center;
+  padding: 70px 20px 40px;
+}
+
+.salons-header h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+}
+
+.salons-header p {
+  margin: 0;
+  color: #666;
+  font-size: 17px;
+}
+
+.all-salons {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+
+.salon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .salon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .salon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .salons-header h1 {
+    font-size: 32px;
+  }
+}

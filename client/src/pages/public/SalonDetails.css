@@ -1,0 +1,136 @@
+.salon-details-page {
+  min-height: 70vh;
+  padding: 60px 24px;
+}
+
+.salon-details {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.salon-details-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.salon-details-content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.salon-details-rating {
+  font-size: 18px;
+}
+
+.salon-details-location {
+  color: #555;
+  font-size: 17px;
+}
+
+.salon-details-description {
+  color: #666;
+  line-height: 1.7;
+  margin: 25px 0;
+}
+
+.salon-details-phone {
+  font-size: 17px;
+}
+
+.book-button {
+  margin-top: 20px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8b5cf6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.book-button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .salon-details {
+    grid-template-columns: 1fr;
+  }
+
+  .salon-details-image {
+    height: 300px;
+  }
+}
+
+.salon-services-section {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.salon-services-section h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: #d9b3b3;
+}
+
+.services-subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.salon-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  color: #332727;
+}
+
+.salon-service-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.salon-service-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.service-description {
+  color: #332727;
+  line-height: 1.5;
+}
+
+.service-duration {
+  margin-top: 15px;
+  color: #bf6e6e;
+}
+
+.service-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.service-price {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.book-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,0 +1,287 @@
+.about-page {
+  min-height: 80vh;
+  background-color: #fafafa;
+}
+
+
+/* About Hero */
+
+.about-hero {
+  padding: 90px 8%;
+  background-color: #f3f0ff;
+  text-align: center;
+}
+
+.about-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-small-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8b5cf6;
+  margin-bottom: 15px;
+}
+
+.about-hero h1 {
+  font-size: 48px;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.about-hero h1 span {
+  color: #8b5cf6;
+}
+
+.about-hero p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+
+/* Story */
+
+.about-story {
+  padding: 80px 8%;
+  background-color: white;
+}
+
+.about-story-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-section-label {
+  color: #8b5cf6;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.about-story h2 {
+  font-size: 34px;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.about-story p:not(.about-section-label) {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+
+/* Mission */
+
+.about-mission {
+  padding: 80px 8%;
+  background-color: #fafafa;
+}
+
+.about-mission .section-heading {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-mission h2 {
+  font-size: 34px;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.about-mission .section-heading > p:last-child {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* Features */
+
+.about-features {
+  padding: 80px 8%;
+  background-color: white;
+}
+
+.about-features .section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.about-features .section-heading h2 {
+  font-size: 34px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.about-features .section-heading > p:last-child {
+  color: #666;
+  font-size: 16px;
+}
+
+.about-features-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.about-feature-card {
+  background-color: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 30px 22px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.about-feature-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.about-feature-card h3 {
+  font-size: 19px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.about-feature-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* Stats */
+
+.about-stats {
+  padding: 60px 8%;
+  background-color: #f3f0ff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  text-align: center;
+}
+
+.about-stat h2 {
+  font-size: 36px;
+  color: #8b5cf6;
+  margin-bottom: 5px;
+}
+
+.about-stat p {
+  color: #555;
+  font-size: 15px;
+}
+
+
+/* CTA */
+
+.about-cta {
+  padding: 80px 8%;
+  text-align: center;
+  background-color: white;
+}
+
+.about-cta h2 {
+  font-size: 34px;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.about-cta p {
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.about-cta-button {
+  display: inline-block;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8b5cf6;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.about-cta button:hover {
+  background-color: #7c3aed;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+  .about-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-hero h1 {
+    font-size: 40px;
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .about-hero {
+    padding: 70px 6%;
+  }
+
+  .about-hero h1 {
+    font-size: 32px;
+  }
+
+  .about-hero p:last-child {
+    font-size: 16px;
+  }
+
+  .about-story,
+  .about-mission,
+  .about-features,
+  .about-cta {
+    padding: 60px 6%;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .about-stat h2 {
+    font-size: 30px;
+  }
+
+}

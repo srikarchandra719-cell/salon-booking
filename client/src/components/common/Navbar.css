@@ -1,0 +1,173 @@
+.navbar {
+  width: 100%;
+  background-color: white;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo h2 {
+  margin: 0;
+  color: #150d0d;
+  font-size: 24px;
+}
+
+.logo a {
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.nav-links a:hover {
+  color: #8b5cf6;
+}
+
+
+/* Logout */
+
+.logout-button {
+  border: none;
+  background: none;
+
+  font: inherit;
+  cursor: pointer;
+
+  color: #150d0d;
+  padding: 0;
+}
+
+.logout-button:hover {
+  opacity: 0.7;
+}
+
+
+/* User Role */
+
+.user-role {
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.customer-role {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.owner-role {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+
+/* Mobile menu button */
+
+.mobile-menu-button {
+  display: none;
+
+  border: none;
+  background: none;
+
+  font-size: 28px;
+  cursor: pointer;
+
+  color: #150d0d;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .navbar-container {
+    padding: 15px 18px;
+  }
+
+
+  .logo h2 {
+    font-size: 21px;
+  }
+
+
+  /* Show hamburger */
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+
+  /* Hide navigation initially */
+
+  .nav-links {
+    display: none;
+
+    position: absolute;
+
+    top: 64px;
+    left: 0;
+
+    width: 100%;
+
+    background-color: white;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    padding: 20px 0;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+
+    z-index: 1000;
+  }
+
+
+  /* Show navigation when menu is open */
+
+  .nav-links-open {
+    display: flex;
+  }
+
+
+  .nav-links a {
+    font-size: 16px;
+  }
+
+
+  .user-role {
+    font-size: 14px;
+  }
+
+
+  .logout-button {
+    font-size: 16px;
+  }
+
+}
